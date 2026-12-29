@@ -1,5 +1,5 @@
-const CACHE_NAME = 'renegadehq-pwa-v29';
-const ASSETS = ['./index.html', './app.html', './app.css', './app.js', './sync.js', './manifest.json', './icon.png'];
+const CACHE_NAME = 'renegadehq-pwa-v30';
+const ASSETS = ['./index.html', './app.html', './app.css', './app.js', './sync.js', './manifest.json', './icon.png','./vault-editor.html','./vault-editor.css','./vault-editor.js','./vault-web.js','./scrypt.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));

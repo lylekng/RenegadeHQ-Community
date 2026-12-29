@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>RenegadeHQ • Private Code</title><link rel="stylesheet" href="vault-editor.css"></head>
+<body><header><b>RENEGADE<span>HQ</span></b> / Private Code <small>THIS BROWSER ONLY</small></header>
+<form id="gate" autocomplete="off"><h1 id="heading">Private Code</h1>
+<p>Scripts are encrypted in this browser. Clearing site data or ending a private browsing session can erase them.</p>
+<input id="pass" type="password" minlength="12" required placeholder="Passphrase · 12+ characters" autocomplete="off">
+<input id="repeat" type="password" placeholder="Confirm passphrase" autocomplete="off">
+<button id="enter">Open vault</button><div id="error" role="alert"></div>
+<p>Keep your passphrase somewhere safe. There’s no reset. Use Encrypted backup to keep a copy or move your scripts to a fresh Windows vault.</p>
+<button type="button" id="restore">Restore encrypted backup</button></form>
+<main hidden><nav><select id="files" aria-label="Script"></select><button id="new">+ New</button><button id="import">Import</button><button id="backup">Encrypted backup</button><button id="export">Export plain text</button><button id="lock">Lock</button></nav>
+<section><input id="name" maxlength="96" aria-label="File name"><input id="search" placeholder="Find · Enter for next"><button id="save">Save · Ctrl+S</button></section>
+<textarea id="code" autocomplete="off" spellcheck="false" wrap="off" aria-label="Private script"></textarea><footer><span id="status" role="status"></span> <small id="position"></small></footer></main>
+<script src="scrypt.js"></script><script src="vault-web.js"></script><script src="vault-editor.js"></script></body></html>

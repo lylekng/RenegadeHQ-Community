@@ -13,13 +13,7 @@
   <link rel="stylesheet" href="./app.css" />
 </head>
 <body>
-  <aside class="intro"><div class="tag"><i></i> RENEGADEHQ &nbsp; / &nbsp; WEB</div>
-    <h1>Build for<br><em>Reforger.</em></h1>
-    <p>Look up Enfusion examples, generate GUIDs and join your squad in the same channels as the Windows app.</p>
-    <button id="join-link" class="m-btn m-btn-primary">Join with an invite →</button>
-    <button id="move-link" class="m-btn m-btn-ghost">Move to Windows</button>
-    <div class="foot">Private Code is available on Windows. Browser notes and tasks stay on this device.</div>
-  </aside>
+
   <div class="m-shell">
     <!-- Mobile Top App Bar -->
     <header class="m-topbar">
@@ -31,7 +25,7 @@
         </div>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
-<a class="m-btn m-btn-ghost m-btn-sm" href="https://github.com/lylekng/RenegadeHQ-Community/releases/latest/download/RenegadeHQ-Community-Setup.exe">Windows ↓</a>
+<a id="private-code" class="m-btn m-btn-ghost m-btn-sm" href="./vault-editor.html" target="_blank" rel="noopener noreferrer">Private Code ↗</a>
         <button id="m-btn-connect" class="m-btn m-btn-primary m-btn-sm">Connect</button>
         
       </div>
@@ -55,6 +49,7 @@
 
       <!-- TAB 2: ENFUSION REF & GUID -->
       <section id="m-view-ref" class="m-view m-scroll">
+        <div class="section-title"><h1>Enfusion reference</h1><p>Search examples and copy code into your scripts.</p></div>
         <div class="m-card">
           <div class="m-row-between">
             <strong>16-Hex Reforger GUID</strong>
@@ -62,12 +57,12 @@
           </div>
           <code id="m-guid-out" class="m-guid-box">Tap Generate for a fresh GUID</code>
         </div>
-        <input id="m-ref-search" class="m-input" placeholder="Search Enfusion classes (RplRpc, GameMode, Inventory)..." style="margin:12px 0" />
+        <input id="m-ref-search" class="m-input" placeholder="Search by class or keyword…" style="margin:12px 0" />
         <div id="m-ref-list" class="m-stack"></div>
       </section>
 
       <!-- TAB 3: LIVE INTEL -->
-      <section id="m-view-intel" class="m-view m-scroll">
+      <section id="m-view-intel" class="m-view m-scroll"><div class="section-title"><h1>Server &amp; Workshop intel</h1></div>
         <div class="m-card" style="margin-bottom:12px">
           <strong style="display:block;margin-bottom:8px">Workshop ID Quick Lookup</strong>
           <div style="display:flex;gap:6px">
@@ -86,7 +81,7 @@
       </section>
 
       <!-- TAB 4: PROFILE, NOTES & THEMES -->
-      <section id="m-view-hub" class="m-view m-scroll">
+      <section id="m-view-hub" class="m-view m-scroll"><div class="section-title"><h1>Personal hub</h1></div>
         <div class="m-card" style="margin-bottom:12px">
 
           <strong style="display:block;margin-bottom:8px">My Profile &amp; Theme</strong>
@@ -107,7 +102,7 @@
         <div class="m-card move">
            <h2>Move to Windows</h2>
            <p>Copy your display name, status, theme and current chat connection. In Community for Windows, choose Connect → Bring my web profile to Windows and paste the code.</p>
-           <p class="warning">Keep this code private. It includes your reusable chat invite when connected. Tasks and notes stay in this browser.</p>
+           <p class="warning">Keep this code private. It includes your reusable chat invite when connected. Tasks and notes stay here. To move scripts separately, use Encrypted backup in Private Code.</p>
            <div class="transfer"><button id="move-pc" class="m-btn m-btn-primary">Copy private setup code</button>
            <a class="m-btn m-btn-ghost" href="https://github.com/lylekng/RenegadeHQ-Community/releases/latest/download/RenegadeHQ-Community-Setup.exe">Download Windows app ↓</a></div>
            <input type="text" readonly hidden class="m-input" aria-label="Private setup code" id="transfer-output">
@@ -123,17 +118,18 @@
 
         <div class="m-card">
           <strong style="display:block;margin-bottom:8px">Scratchpad Note</strong>
-          <textarea id="m-note-box" rows="5" class="m-input" placeholder="Unencrypted notes. Keep scripts in Private Code on Windows."></textarea>
+          <textarea id="m-note-box" rows="5" class="m-input" placeholder="Unencrypted notes. Use Private Code for scripts."></textarea>
         </div>
       </section>
     </main>
 
     <!-- Bottom Tab Navigation -->
     <nav class="m-tabbar">
-      <button class="m-tab active" data-view="chat">Chat</button>
-      <button class="m-tab" data-view="ref">Enfusion</button>
-      <button class="m-tab" data-view="intel">Intel</button>
-      <button class="m-tab" data-view="hub">Hub</button>
+      <button class="m-tab active" data-view="chat"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 13h5"/></svg>Chat</button>
+      <button class="m-tab" data-view="ref"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Enfusion</button>
+      <button class="m-tab" data-view="intel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5M12 12l4-4"/></svg>Intel</button>
+      <button class="m-tab" data-view="hub"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2z"/></svg>Hub</button>
+      <div class="install"><a href="https://github.com/lylekng/RenegadeHQ-Community/releases/latest/download/RenegadeHQ-Community-Setup.exe">Windows app ↓</a><button id="move-link">Move to Windows →</button></div>
     </nav>
   </div>
 
@@ -146,7 +142,7 @@
       </div>
       <p class="m-sub" style="margin-bottom:10px">Choose your display name and paste the invite from your host. Shared channels are visible to everyone with the invite.</p>
       <button id="try-now" type="button" class="m-btn m-btn-ghost" style="margin-bottom:12px">Explore without joining</button>
-      <form id="m-connect-form" class="m-stack">
+      <a class="m-btn m-btn-ghost m-btn-sm" href="./vault-editor.html" target="_blank" rel="noopener">Private Code ↗</a><form id="m-connect-form" class="m-stack">
 
 <input id="join-name" class="m-input" placeholder="Your display name" required maxlength="32" />
         <input type="password" id="m-invite-code" class="m-input" placeholder="RHQ1:..." required />

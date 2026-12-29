@@ -93,6 +93,7 @@
 
   function applyTheme(key) {
     const color = THEMES[key] || THEMES.blurple;
+    document.documentElement.style.setProperty('--accent-soft',color+'20');
     document.documentElement.style.setProperty('--accent', color);
     document.querySelectorAll('#m-theme-row .m-tdot').forEach((d) => {
       d.classList.toggle('active', d.dataset.theme === key);
@@ -205,6 +206,7 @@
   }
 
   function startSync() {
+    document.getElementById('m-online-pill').hidden=!isConnected();
     stopLive?.();
     clearInterval(pollTimer);
     document.getElementById('m-conn-status').textContent = isConnected()
@@ -226,8 +228,13 @@
   function renderChat() {
     const feed = document.getElementById('m-chat-feed');
     const msgs = state.messages[activeChannel] || [];
+    if (!isConnected()&&!msgs.length) {
+      feed.innerHTML='<div class="join-empty"><h2>Join the conversation</h2><p>Enter the invite from your host to see messages from the Windows and browser apps.</p><button class="m-btn m-btn-primary">Connect to chat</button></div>';
+      feed.querySelector('button').onclick=()=>document.getElementById('m-btn-connect').click();
+      return;
+    }
     if (!msgs.length) {
-      feed.innerHTML = `<div class="m-sub" style="margin:auto;text-align:center">No messages in #${esc(activeChannel)} yet.<br/>Tap <strong>Connect</strong> to paste your PC RHQ1 invite code!</div>`;
+      feed.innerHTML = `<div class="m-sub" style="margin:auto;text-align:center">No messages in #${esc(activeChannel)} yet.<br/>${isConnected()?'Send the first message below.':'Choose Connect and paste your invite to join chat.'}</div>`;
       return;
     }
     feed.innerHTML = msgs
@@ -260,6 +267,7 @@
       )
       .join('');
 
+    if(!items.length)list.innerHTML='<p class="m-sub">No matching examples. Try Inventory or GameMode.</p>';
     list.querySelectorAll('.m-ref-copy').forEach((btn) => {
       btn.addEventListener('click', async () => {
         await navigator.clipboard.writeText(items[Number(btn.dataset.idx)].code);
@@ -321,6 +329,7 @@
     document.querySelectorAll('.m-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         const v = tab.dataset.view;
+        localStorage.setItem('rhq-last-view',v);
         document.querySelectorAll('.m-tab').forEach((t) => t.classList.toggle('active', t === tab));
         document.querySelectorAll('.m-view').forEach((el) => el.classList.toggle('active', el.id === `m-view-${v}`));
       });
@@ -426,9 +435,11 @@
     // Connect Modal
 
     const modalBg = document.getElementById('m-modal-bg');
-    if(!isConnected())document.querySelector('[data-view="ref"]').click();
+    const last=localStorage.getItem('rhq-last-view');
+    const view=['chat','ref','hub','intel'].includes(last)?last:(isConnected()?'chat':'ref');
+    document.querySelector('[data-view="'+view+'"]').click();
     document.getElementById('move-link').onclick=()=>document.querySelector('[data-view="hub"]').click();
-    document.getElementById('join-link').onclick=()=>modalBg.classList.remove('hidden');
+
     document.getElementById('join-name').value=state.name==='MobileModder'?'':state.name;
     document.getElementById('m-btn-connect').addEventListener('click', () => modalBg.classList.remove('hidden'));
     document.getElementById('m-modal-close').addEventListener('click', () => modalBg.classList.add('hidden'));
@@ -437,6 +448,7 @@
       document.getElementById('transfer-output').value='';
       document.getElementById('transfer-output').hidden=true;
       state.cloud = { url: '', key: '', serverName: 'RenegadeHQ' };
+      renderChat();
       saveState();
       modalBg.classList.add('hidden');
       startSync();
