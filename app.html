@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RenegadeHQ Community</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#5865f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <aside class="intro"><div class="tag"><i></i> RENEGADEHQ &nbsp; / &nbsp; WEB</div>
+    <h1>Build for<br><em>Reforger.</em></h1>
+    <p>Look up Enfusion examples, generate GUIDs and join your squad in the same channels as the Windows app.</p>
+    <button id="join-link" class="m-btn m-btn-primary">Join with an invite →</button>
+    <button id="move-link" class="m-btn m-btn-ghost">Move to Windows</button>
+    <div class="foot">Private Code is available on Windows. Browser notes and tasks stay on this device.</div>
+  </aside>
+  <div class="m-shell">
+    <!-- Mobile Top App Bar -->
+    <header class="m-topbar">
+      <div class="m-brand">
+        <img src="./icon.png" alt="RHQ" />
+        <div>
+          <strong>RENEGADE<span>HQ</span></strong>
+          <div id="m-conn-status" class="m-sub">Local Mode</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+<a class="m-btn m-btn-ghost m-btn-sm" href="https://github.com/lylekng/RenegadeHQ-Community/releases/latest/download/RenegadeHQ-Community-Setup.exe">Windows ↓</a>
+        <button id="m-btn-connect" class="m-btn m-btn-primary m-btn-sm">Connect</button>
+        
+      </div>
+    </header>
+
+    <!-- Main Mobile Views -->
+    <main class="m-stage">
+      <!-- TAB 1: LIVE CHAT -->
+      <section id="m-view-chat" class="m-view active">
+        <div class="m-chat-bar">
+          <select id="m-channel-select" class="m-input m-input-sm"></select>
+          <span id="m-online-pill" class="m-pill">1 Online</span>
+        </div>
+        <div id="m-chat-feed" class="m-chat-feed"></div>
+        <div id="m-typing-bar" class="m-typing hidden"></div>
+        <form id="m-chat-form" class="m-composer">
+          <input id="m-chat-input" maxlength="4000" type="text" class="m-input" placeholder="Message #general..." autocomplete="off" />
+          <button type="submit" class="m-btn m-btn-primary">Send</button>
+        </form>
+      </section>
+
+      <!-- TAB 2: ENFUSION REF & GUID -->
+      <section id="m-view-ref" class="m-view m-scroll">
+        <div class="m-card">
+          <div class="m-row-between">
+            <strong>16-Hex Reforger GUID</strong>
+            <button id="m-btn-guid" class="m-btn m-btn-primary m-btn-sm">Generate &amp; Copy</button>
+          </div>
+          <code id="m-guid-out" class="m-guid-box">Tap Generate for a fresh GUID</code>
+        </div>
+        <input id="m-ref-search" class="m-input" placeholder="Search Enfusion classes (RplRpc, GameMode, Inventory)..." style="margin:12px 0" />
+        <div id="m-ref-list" class="m-stack"></div>
+      </section>
+
+      <!-- TAB 3: LIVE INTEL -->
+      <section id="m-view-intel" class="m-view m-scroll">
+        <div class="m-card" style="margin-bottom:12px">
+          <strong style="display:block;margin-bottom:8px">Workshop ID Quick Lookup</strong>
+          <div style="display:flex;gap:6px">
+            <input id="m-wid-input" class="m-input" placeholder="e.g. 69953392916E6F36" />
+            <button id="m-wid-go" class="m-btn m-btn-primary m-btn-sm">Open</button>
+          </div>
+        </div>
+        <div class="m-intel-grid">
+          <a class="m-intel-tile" href="https://armahq.com" target="_blank" rel="noopener"><strong>ArmaHQ</strong><span>Live Server Browser</span></a>
+          <a class="m-intel-tile" href="https://reforgermods.net" target="_blank" rel="noopener"><strong>ReforgerMods</strong><span>Mods &amp; Configs</span></a>
+          <a class="m-intel-tile" href="https://www.battlemetrics.com/servers/reforger" target="_blank" rel="noopener"><strong>BattleMetrics</strong><span>Server Analytics</span></a>
+          <a class="m-intel-tile" href="https://steamcharts.com/app/1874880" target="_blank" rel="noopener"><strong>SteamCharts</strong><span>Live Player Count</span></a>
+          <a class="m-intel-tile" href="https://reforger.armaplatform.com/workshop" target="_blank" rel="noopener"><strong>BI Workshop</strong><span>Official Mods</span></a>
+          <a class="m-intel-tile" href="https://community.bistudio.com/wiki/Arma_Reforger:Scripting" target="_blank" rel="noopener"><strong>BI Wiki</strong><span>Enfusion Docs</span></a>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFILE, NOTES & THEMES -->
+      <section id="m-view-hub" class="m-view m-scroll">
+        <div class="m-card" style="margin-bottom:12px">
+
+          <strong style="display:block;margin-bottom:8px">My Profile &amp; Theme</strong>
+          <div class="m-stack">
+            <input id="m-prof-name" maxlength="80" class="m-input" placeholder="Your Display Name" />
+            <input id="m-prof-status" maxlength="500" class="m-input" placeholder="Custom Status (e.g. On mobile)" />
+            <div class="m-theme-row" id="m-theme-row">
+              <button type="button" class="m-tdot" data-theme="blurple" style="background:#5865f2"></button>
+              <button type="button" class="m-tdot" data-theme="amber" style="background:#e59a2e"></button>
+              <button type="button" class="m-tdot" data-theme="crimson" style="background:#e5383b"></button>
+              <button type="button" class="m-tdot" data-theme="emerald" style="background:#2ec46a"></button>
+              <button type="button" class="m-tdot" data-theme="cyan" style="background:#22b8cf"></button>
+            </div>
+            <button id="m-btn-save-prof" class="m-btn m-btn-primary m-btn-sm">Save Profile</button>
+          </div>
+        </div>
+
+        <div class="m-card move">
+           <h2>Move to Windows</h2>
+           <p>Copy your display name, status, theme and current chat connection. In Community for Windows, choose Connect → Bring my web profile to Windows and paste the code.</p>
+           <p class="warning">Keep this code private. It includes your reusable chat invite when connected. Tasks and notes stay in this browser.</p>
+           <div class="transfer"><button id="move-pc" class="m-btn m-btn-primary">Copy private setup code</button>
+           <a class="m-btn m-btn-ghost" href="https://github.com/lylekng/RenegadeHQ-Community/releases/latest/download/RenegadeHQ-Community-Setup.exe">Download Windows app ↓</a></div>
+           <input type="text" readonly hidden class="m-input" aria-label="Private setup code" id="transfer-output">
+        </div>
+        <div class="m-card" style="margin-bottom:12px">
+          <strong style="display:block;margin-bottom:8px">Quick Tasks</strong>
+          <form id="m-todo-form" style="display:flex;gap:6px;margin-bottom:8px">
+            <input id="m-todo-in" class="m-input" placeholder="Add a modding task..." required />
+            <button type="submit" class="m-btn m-btn-primary m-btn-sm">Add</button>
+          </form>
+          <div id="m-todo-list" class="m-stack"></div>
+        </div>
+
+        <div class="m-card">
+          <strong style="display:block;margin-bottom:8px">Scratchpad Note</strong>
+          <textarea id="m-note-box" rows="5" class="m-input" placeholder="Unencrypted notes. Keep scripts in Private Code on Windows."></textarea>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="m-tabbar">
+      <button class="m-tab active" data-view="chat">Chat</button>
+      <button class="m-tab" data-view="ref">Enfusion</button>
+      <button class="m-tab" data-view="intel">Intel</button>
+      <button class="m-tab" data-view="hub">Hub</button>
+    </nav>
+  </div>
+
+  <!-- Connect / Buddy Invite Modal -->
+  <div id="m-modal-bg" class="m-modal-bg hidden">
+    <div class="m-modal">
+      <div class="m-row-between" style="margin-bottom:10px">
+        <strong>Join RenegadeHQ</strong>
+        <button id="m-modal-close" class="m-btn m-btn-ghost m-btn-sm">&times;</button>
+      </div>
+      <p class="m-sub" style="margin-bottom:10px">Choose your display name and paste the invite from your host. Shared channels are visible to everyone with the invite.</p>
+      <button id="try-now" type="button" class="m-btn m-btn-ghost" style="margin-bottom:12px">Explore without joining</button>
+      <form id="m-connect-form" class="m-stack">
+
+<input id="join-name" class="m-input" placeholder="Your display name" required maxlength="32" />
+        <input type="password" id="m-invite-code" class="m-input" placeholder="RHQ1:..." required />
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" id="m-btn-disconnect" class="m-btn m-btn-ghost m-btn-sm">Disconnect</button>
+          <button type="submit" class="m-btn m-btn-primary m-btn-sm">Join Live</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="m-toast" class="m-toast hidden"></div>
+  <script src="./sync.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
